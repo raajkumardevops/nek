@@ -1,0 +1,32 @@
+[
+  {
+    "id": "cc24541d-b7b3-43d0-9524-6ec802a5c26a",
+    "product_id": "f71f07b4-6b24-46f5-8821-69efe4fc276f",
+    "image_url": "https://svmbwklunfpxukgcznxn.supabase.co/storage/v1/object/public/product-images/products/f71f07b4-6b24-46f5-8821-69efe4fc276f/e8a9ef4f-c47c-48c9-9103-81cb322a516f.png",
+    "alt_text": "TESTCPRODUCT1",
+    "is_primary": true,
+    "display_order": 0,
+    "created_at": "2026-12-12T13:23:37.402535+00:00",
+    "updated_at": "2026-12-12T13:23:37.402535+00:00"
+  },
+  {
+    "id": "9a2fdd7b-a4df-4e7e-b3e8-8b55d50c9985",
+    "product_id": "cda3bc20-0d39-405a-abae-20c39c2f329d",
+    "image_url": "https://svmbwklunfpxukgcznxn.supabase.co/storage/v1/object/public/product-images/products/cda3bc20-0d39-405a-abae-20c39c2f329d/b1cf237c-1f81-47db-a5d6-82d0232ed51c.png",
+    "alt_text": "TEST1",
+    "is_primary": true,
+    "display_order": 0,
+    "created_at": "2026-12-12T13:24:20.238163+00:00",
+    "updated_at": "2026-12-12T13:24:20.238163+00:00"
+  },
+  {
+    "id": "c7803a36-3980-470d-be3a-13349af1b862",
+    "product_id": "a9b2e8ca-a1e5-4e22-8882-850e32fb2f9b",
+    "image_url": "https://svmbwklunfpxukgcznxn.supabase.co/storage/v1/object/public/product-images/products/a9b2e8ca-a1e5-4e22-8882-850e32fb2f9b/4cc0fc55-0d97-4a3c-8179-6c4f15ca2d15.png",
+    "alt_text": "T3",
+    "is_primary": true,
+    "display_order": 0,
+    "created_at": "2026-12-12T17:32:13.560868+00:00",
+    "updated_at": "2026-12-12T17:32:13.560868+00:00"
+  }
+]

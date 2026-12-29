@@ -1,0 +1,43 @@
+/*
+ * NEK – Never Ending Keepsake
+ * Botanical Elegance Theme Tokens
+ */
+
+:root {
+  /* Brand Colour Palette */
+  --nek-ivory: #F7F2ED;
+  --nek-charcoal: #34302F;
+  --nek-dusty-rose: #E8D8D5;
+  --nek-soft-lavender: #C9B6D9;
+  --nek-warm-taupe: #A68B72;
+  --nek-sage: #89917B;
+
+  /* Semantic Surface & Text Tokens */
+  --nek-bg-primary: var(--nek-ivory);
+  --nek-bg-elevated: #FCF9F6;
+  --nek-bg-rose: var(--nek-dusty-rose);
+  --nek-bg-sage-tint: #F1F2EE;
+  --nek-text-primary: var(--nek-charcoal);
+  --nek-text-muted: #5F5856;
+  --nek-border-subtle: #DFD5CC;
+  --nek-border-warm: var(--nek-warm-taupe);
+
+  /* Typography */
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-accent: 'Playfair Display', Georgia, serif;
+
+  /* Radii */
+  --radius-card: 16px;
+  --radius-button: 10px;
+  --radius-pill: 9999px;
+
+  /* Spacing & Layout */
+  --container-max: 1280px;
+  --section-gap-sm: 3rem;
+  --section-gap-md: 4.5rem;
+  --section-gap-lg: 6rem;
+
+  /* Subtle Elevation */
+  --shadow-soft: 0 4px 20px -2px rgba(52, 48, 47, 0.05);
+}
