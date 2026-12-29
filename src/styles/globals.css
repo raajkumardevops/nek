@@ -2,19 +2,23 @@
 @import './theme.css';
 
 @theme {
-  /* Brand Colours */
-  --color-ivory-cream: #F7F2ED;
-  --color-charcoal: #34302F;
+  /* Brand Colours (v1.0) */
+  --color-ivory-cream: #F7F3ED;
+  --color-charcoal: #302B27;
+  --color-botanical: #263C32;
+  --color-botanical-hover: #1D3028;
   --color-dusty-rose: #E8D8D5;
+  --color-blush: #D4B7AD;
   --color-soft-lavender: #C9B6D9;
-  --color-warm-taupe: #A68B72;
-  --color-sage-green: #89917B;
+  --color-warm-taupe: #B28A55;
+  --color-brass: #B28A55;
+  --color-sage-green: #8A927E;
 
   /* Semantic Colours */
-  --color-surface: #FCF9F6;
+  --color-surface: #FFFDF9;
   --color-surface-sage: #F1F2EE;
-  --color-muted: #5F5856;
-  --color-border-subtle: #DFD5CC;
+  --color-muted: #766F68;
+  --color-border-subtle: #E5DED5;
 
   /* Typography */
   --font-heading: 'Cormorant Garamond', Georgia, serif;
@@ -23,10 +27,10 @@
 
   /* Border Radii */
   --radius-card: 16px;
-  --radius-button: 10px;
+  --radius-button: 9999px;
 
   /* Shadows */
-  --shadow-soft: 0 4px 20px -2px rgba(52, 48, 47, 0.05);
+  --shadow-soft: 0 4px 20px -2px rgba(48, 43, 39, 0.05);
 }
 
 @layer base {
@@ -87,20 +91,27 @@
 @layer components {
   .nek-container {
     width: 100%;
-    max-width: var(--container-max);
     margin-inline: auto;
-    padding-inline: 1rem;
+    padding-inline: 20px;
   }
 
   @media (min-width: 640px) {
     .nek-container {
-      padding-inline: 1.5rem;
+      padding-inline: 32px;
     }
   }
 
   @media (min-width: 1024px) {
     .nek-container {
-      padding-inline: 2.5rem;
+      max-width: 1200px;
+      padding-inline: 48px;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .nek-container {
+      max-width: 1440px;
+      padding-inline: 64px;
     }
   }
 
@@ -109,15 +120,16 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 2.75rem;
-    padding: 0.625rem 1.375rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.75rem;
     border-radius: var(--radius-button);
-    background-color: var(--nek-charcoal);
-    color: var(--nek-ivory);
+    background-color: var(--color-primary);
+    color: var(--color-surface);
     font-family: var(--font-body);
     font-size: 0.9375rem;
     font-weight: 500;
     text-decoration: none;
+    transition: background-color var(--duration-button) ease, transform var(--duration-micro) ease;
     transition: background-color 180ms ease, opacity 180ms ease;
     cursor: pointer;
   }
@@ -166,5 +178,16 @@
 
   .btn-link:hover {
     text-decoration-color: var(--nek-charcoal);
+  }
+}
+
+@keyframes nekFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

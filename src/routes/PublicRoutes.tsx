@@ -14,6 +14,11 @@ import { NotFoundPage } from '@/pages/NotFoundPage';
 const StudioPage = lazy(() =>
   import('@/pages/studio/StudioPage').then((m) => ({ default: m.StudioPage }))
 );
+const SunflowerPreviewPage = lazy(() =>
+  import('@/pages/dev/SunflowerPreviewPage').then((m) => ({
+    default: m.SunflowerPreviewPage,
+  }))
+);
 
 export function PublicRoutes() {
   return (
@@ -44,6 +49,22 @@ export function PublicRoutes() {
           path="enquiry-confirmation/:id"
           element={<EnquiryConfirmationPage />}
         />
+        {import.meta.env.DEV && (
+          <Route
+            path="dev/sunflower-preview"
+            element={
+              <Suspense
+                fallback={
+                  <div className="py-20 text-center text-sm text-muted">
+                    Loading 3D Sunflower Preview...
+                  </div>
+                }
+              >
+                <SunflowerPreviewPage />
+              </Suspense>
+            }
+          />
+        )}
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

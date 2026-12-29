@@ -1,4 +1,5 @@
 import { HeroSection } from '@/features/home/components/HeroSection';
+import { SunflowerStorySection } from '@/features/home/components/SunflowerStorySection';
 import { FeaturedCollections } from '@/features/home/components/FeaturedCollections';
 import { BestSellers } from '@/features/home/components/BestSellers';
 import { BrandStory } from '@/features/home/components/BrandStory';
@@ -11,6 +12,7 @@ export function HomePage() {
   return (
     <>
       <HeroSection />
+      <SunflowerStorySection />
       <FeaturedCollections />
       <BestSellers />
       <BrandStory />
