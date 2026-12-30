@@ -6,7 +6,7 @@ import { ButtonLink } from '@/components/ui/Button';
 const navLinks = [
   { to: '/', label: 'Home', end: true },
   { to: '/collections', label: 'Collections' },
-  { to: '/custom-creations', label: 'Custom Creations' },
+  { to: '/studio', label: 'Custom Creations' },
   { to: '/our-story', label: 'Our Story' },
   { to: '/contact', label: 'Contact' },
 ];
@@ -66,7 +66,7 @@ export function Header() {
                   `whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass lg:px-4 lg:py-2 lg:text-sm ${
                     isActive
                       ? 'bg-sage-green/20 font-semibold text-botanical'
-                      : 'font-medium text-charcoal/70 hover:bg-sage-green/12 hover:text-botanical'
+                      : 'font-medium text-charcoal/85 hover:bg-sage-green/12 hover:text-botanical'
                   }`
                 }
               >

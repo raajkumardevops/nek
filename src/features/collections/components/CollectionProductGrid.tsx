@@ -27,7 +27,7 @@ export function CollectionProductGrid({
           <ButtonLink to="/collections" variant="secondary">
             All Collections
           </ButtonLink>
-          <ButtonLink to="/custom-creations" variant="primary">
+          <ButtonLink to="/studio" variant="primary">
             Custom Creations
           </ButtonLink>
         </div>

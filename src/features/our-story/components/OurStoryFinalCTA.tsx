@@ -18,7 +18,7 @@ export function OurStoryFinalCTA() {
             <ButtonLink to="/collections" variant="primary">
               Explore Collections
             </ButtonLink>
-            <ButtonLink to="/custom-creations" variant="secondary">
+            <ButtonLink to="/studio" variant="secondary">
               Create a Custom Gift
             </ButtonLink>
           </div>

@@ -3,8 +3,7 @@ import { SunflowerStorySection } from '@/features/home/components/SunflowerStory
 import { FeaturedCollections } from '@/features/home/components/FeaturedCollections';
 import { BestSellers } from '@/features/home/components/BestSellers';
 import { BrandStory } from '@/features/home/components/BrandStory';
-import { CustomCreations } from '@/features/home/components/CustomCreations';
-import { WhyChooseNEK } from '@/features/home/components/WhyChooseNEK';
+import { FAQSection } from '@/features/home/components/FAQSection';
 import { InstagramGallery } from '@/features/home/components/InstagramGallery';
 import { FinalCTA } from '@/features/home/components/FinalCTA';
 
@@ -16,8 +15,7 @@ export function HomePage() {
       <FeaturedCollections />
       <BestSellers />
       <BrandStory />
-      <CustomCreations />
-      <WhyChooseNEK />
+      <FAQSection />
       <InstagramGallery />
       <FinalCTA />
     </>

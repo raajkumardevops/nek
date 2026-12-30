@@ -275,6 +275,26 @@ export async function deleteCategory(id: string): Promise<void> {
 // Products & Product Images
 // ---------------------------------------------------------------------------
 
+export async function fetchActiveProductCountsByCategory(): Promise<
+  Record<string, number>
+> {
+  const client = getClient();
+  const { data, error } = await client
+    .from('products')
+    .select('category_id')
+    .eq('is_active', true);
+
+  if (error) throw new Error(error.message);
+  const counts: Record<string, number> = {};
+  for (const row of data ?? []) {
+    const id = (row as { category_id?: string }).category_id;
+    if (id) {
+      counts[id] = (counts[id] ?? 0) + 1;
+    }
+  }
+  return counts;
+}
+
 export async function fetchAllProducts(): Promise<DbProduct[]> {
   const client = getClient();
   const { data, error } = await client

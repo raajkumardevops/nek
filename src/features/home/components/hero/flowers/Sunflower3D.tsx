@@ -21,6 +21,11 @@ export interface Sunflower3DProps {
   selected?: boolean;
   onSelect?: (id: string) => void;
   groupRefs?: SunflowerGroupRefs;
+  petalPalette?: [string, string, string];
+  rimColor?: string;
+  strandColor?: string;
+  showStem?: boolean;
+  showLeaves?: boolean;
 }
 
 const BROWN_SHADES = [
@@ -45,30 +50,35 @@ export function Sunflower3D({
   scale = 1,
   onSelect,
   groupRefs,
+  petalPalette = ['#EAB844', '#DDA531', '#F3CA62'],
+  rimColor = '#DFAA35',
+  strandColor = '#D39A27',
+  showStem = true,
+  showLeaves = true,
 }: Sunflower3DProps) {
   // Shared reusable yarn materials
-  const petalGold = useCrochetYarnMaterial('#EAB844', {
+  const petalGold = useCrochetYarnMaterial(petalPalette[0], {
     roughness: 0.91,
     sheen: 0.52,
     bumpScale: 0.055,
   });
-  const petalWarm = useCrochetYarnMaterial('#DDA531', {
+  const petalWarm = useCrochetYarnMaterial(petalPalette[1], {
     roughness: 0.92,
     sheen: 0.46,
     bumpScale: 0.055,
   });
-  const petalSoft = useCrochetYarnMaterial('#F3CA62', {
+  const petalSoft = useCrochetYarnMaterial(petalPalette[2], {
     roughness: 0.9,
     sheen: 0.55,
     bumpScale: 0.052,
   });
-  const rimMat = useCrochetYarnMaterial('#DFAA35', {
+  const rimMat = useCrochetYarnMaterial(rimColor, {
     roughness: 0.93,
     sheen: 0.48,
     bumpScale: 0.045,
     useTextureMap: false,
   });
-  const strandMat = useCrochetYarnMaterial('#D39A27', {
+  const strandMat = useCrochetYarnMaterial(strandColor, {
     roughness: 0.92,
     sheen: 0.42,
     bumpScale: 0.04,
@@ -316,40 +326,44 @@ export function Sunflower3D({
       </group>
 
       {/* Group 2: Stem */}
-      <group ref={groupRefs?.stem}>
-        <CrochetStem points={stemPoints} radius={0.046} color="#5F7050" />
-      </group>
+      {showStem && (
+        <group ref={groupRefs?.stem}>
+          <CrochetStem points={stemPoints} radius={0.046} color="#5F7050" />
+        </group>
+      )}
 
       {/* Group 3: Leaves */}
-      <group ref={groupRefs?.leaves}>
-        <CrochetLeaf
-          position={[-0.025, -0.96, -0.105]}
-          rotation={[0.18, 0.22, 1.06]}
-          scale={1.08}
-          length={0.64}
-          width={0.31}
-          arch={0.14}
-          color="#6D7D5C"
-        />
-        <CrochetLeaf
-          position={[-0.032, -1.16, -0.085]}
-          rotation={[0.2, -0.22, -1.0]}
-          scale={1.04}
-          length={0.62}
-          width={0.3}
-          arch={0.13}
-          color="#7A8A68"
-        />
-        <CrochetLeaf
-          position={[-0.036, -1.36, -0.065]}
-          rotation={[0.28, 0.32, 1.24]}
-          scale={0.86}
-          length={0.5}
-          width={0.25}
-          arch={0.11}
-          color="#627152"
-        />
-      </group>
+      {showLeaves && (
+        <group ref={groupRefs?.leaves}>
+          <CrochetLeaf
+            position={[-0.025, -0.96, -0.105]}
+            rotation={[0.18, 0.22, 1.06]}
+            scale={1.08}
+            length={0.64}
+            width={0.31}
+            arch={0.14}
+            color="#6D7D5C"
+          />
+          <CrochetLeaf
+            position={[-0.032, -1.16, -0.085]}
+            rotation={[0.2, -0.22, -1.0]}
+            scale={1.04}
+            length={0.62}
+            width={0.3}
+            arch={0.13}
+            color="#7A8A68"
+          />
+          <CrochetLeaf
+            position={[-0.036, -1.36, -0.065]}
+            rotation={[0.28, 0.32, 1.24]}
+            scale={0.86}
+            length={0.5}
+            width={0.25}
+            arch={0.11}
+            color="#627152"
+          />
+        </group>
+      )}
 
       {/* Group 4: Centre (dome + French knots + puff nubs + collar stitches) */}
       <group ref={groupRefs?.centre}>

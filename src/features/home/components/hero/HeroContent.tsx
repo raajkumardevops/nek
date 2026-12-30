@@ -1,4 +1,32 @@
+import { useEffect, useState } from 'react';
 import { ButtonLink } from '@/components/ui/Button';
+
+interface HeroHeading {
+  line1: string;
+  line2Prefix: string;
+  line2Accent: string;
+}
+
+const HERO_HEADINGS: HeroHeading[] = [
+  {
+    line1: 'Every gift has a story.',
+    line2Prefix: 'Make yours ',
+    line2Accent: 'bloom.',
+  },
+  {
+    line1: 'Designed by you.',
+    line2Prefix: 'Made with ',
+    line2Accent: 'love.',
+  },
+  {
+    line1: 'More than flowers.',
+    line2Prefix: 'A memory to ',
+    line2Accent: 'keep.',
+  },
+];
+
+const ROTATE_INTERVAL_MS = 4800;
+const FADE_DURATION_MS = 450;
 
 function ArrowUpRightIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
   return (
@@ -21,9 +49,33 @@ function ArrowUpRightIcon({ className = 'h-3.5 w-3.5' }: { className?: string })
 
 /**
  * Vertically centered left-column editorial content:
- * eyebrow, exact two-line headline, description, and CTA buttons.
+ * eyebrow, smoothly rotating two-line heading, preserved description, and CTA buttons.
  */
 export function HeroContent() {
+  const [headingIndex, setHeadingIndex] = useState(0);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq.matches) return;
+
+    let fadeTimeout: number | undefined;
+    const interval = window.setInterval(() => {
+      setIsTransitioning(true);
+      fadeTimeout = window.setTimeout(() => {
+        setHeadingIndex((prev) => (prev + 1) % HERO_HEADINGS.length);
+        setIsTransitioning(false);
+      }, FADE_DURATION_MS);
+    }, ROTATE_INTERVAL_MS);
+
+    return () => {
+      window.clearInterval(interval);
+      if (fadeTimeout) window.clearTimeout(fadeTimeout);
+    };
+  }, []);
+
+  const currentHeading = HERO_HEADINGS[headingIndex] ?? HERO_HEADINGS[0];
+
   return (
     <div className="max-w-xl motion-safe:animate-[nekFadeUp_650ms_ease-out_both]">
       {/* Editorial Eyebrow */}
@@ -32,22 +84,33 @@ export function HeroContent() {
           className="inline-block h-px w-7 bg-brass/80 sm:w-8"
           aria-hidden="true"
         />
-        <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-brass sm:text-xs">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brass sm:text-xs">
           The Art of Handmade Flowers
         </p>
       </div>
 
-      {/* Exact Two-Line Headline */}
-      <h1 className="mt-4 font-heading text-[2.2rem] font-medium leading-[1.08] tracking-[-0.015em] text-charcoal sm:mt-5 sm:text-[2.95rem] md:text-[2.55rem] lg:text-[3.2rem] xl:text-[4rem]">
-        <span className="block whitespace-nowrap">Flowers that last.</span>
-        <span className="block whitespace-nowrap">
-          Memories that{' '}
-          <span className="font-normal italic text-botanical">bloom.</span>
-        </span>
-      </h1>
+      {/* Stable-Height Dynamic Rotating Two-Line Headline */}
+      <div className="mt-4 min-h-[4.5rem] sm:mt-5 sm:min-h-[6.6rem] md:min-h-[5.4rem] lg:min-h-[6.8rem] xl:min-h-[8.5rem]">
+        <h1
+          aria-live="polite"
+          className={`font-heading text-[2rem] font-semibold leading-[1.08] tracking-[-0.015em] text-charcoal transition-all duration-[450ms] ease-out sm:text-[2.95rem] md:text-[2.45rem] lg:text-[3.05rem] xl:text-[3.85rem] ${
+            isTransitioning
+              ? 'translate-y-1.5 opacity-0'
+              : 'translate-y-0 opacity-100'
+          }`}
+        >
+          <span className="block whitespace-nowrap">{currentHeading.line1}</span>
+          <span className="block whitespace-nowrap">
+            {currentHeading.line2Prefix}
+            <span className="font-semibold italic text-botanical">
+              {currentHeading.line2Accent}
+            </span>
+          </span>
+        </h1>
+      </div>
 
-      {/* Supporting Paragraph */}
-      <p className="mt-4 max-w-[44ch] text-[0.9375rem] leading-[1.68] text-muted sm:mt-5 sm:text-[1rem] xl:text-[1.0625rem]">
+      {/* Preserved Supporting Paragraph */}
+      <p className="mt-4 max-w-[44ch] text-[0.9375rem] font-medium leading-[1.68] text-muted sm:mt-5 sm:text-[1rem] xl:text-[1.0625rem]">
         Thoughtfully handcrafted crochet flowers and keepsakes, made to turn
         meaningful moments into something everlasting.
       </p>

@@ -1,98 +1,131 @@
-export interface StoryStage {
+export interface BouquetStoryStage {
+  id: string;
   number: string;
-  label: string;
-  heading: string;
-  description: string;
-  highlight: 'all' | 'petals' | 'centre' | 'calyx' | 'leaves-stem' | 'reassembled';
+  stepLabel: string;
+  leftTitle: string;
+  leftDescription: string;
+  rightLabel: string;
+  rightTitle: string;
+  rightDescription: string;
+  showFeatures?: boolean;
+  showCTA?: boolean;
 }
 
-export const STORY_STAGES: StoryStage[] = [
+export const STUDIO_FEATURES = [
   {
-    number: '01 / 06',
-    label: 'The Flower',
-    heading: 'Every flower begins with a little love.',
-    description:
-      'Thoughtfully handcrafted, stitch by stitch, to create something that lasts.',
-    highlight: 'all',
+    id: 'flowers',
+    title: 'Choose your flowers',
+    description: 'Pick from a variety of handmade crochet blooms.',
   },
   {
-    number: '02 / 06',
-    label: 'Crochet Petals',
-    heading: 'Every petal, carefully crafted.',
-    description:
-      'Each petal is individually shaped with soft yarn and carefully arranged to create the natural beauty of a sunflower.',
-    highlight: 'petals',
+    id: 'colours',
+    title: 'Customise colours',
+    description: 'Match your style, palette, or a special occasion.',
   },
   {
-    number: '03 / 06',
-    label: 'Flower Centre',
-    heading: 'At the heart of every detail.',
-    description:
-      'The textured centre brings the sunflower together, with carefully crafted crochet stitches adding depth and character.',
-    highlight: 'centre',
-  },
-  {
-    number: '04 / 06',
-    label: 'The Calyx',
-    heading: 'A sturdy base beneath the bloom.',
-    description:
-      'A crocheted green calyx cradles the flower head, giving structure and a seamless handmade finish from every angle.',
-    highlight: 'calyx',
-  },
-  {
-    number: '05 / 06',
-    label: 'Leaves and Stem',
-    heading: 'Rooted in handmade beauty.',
-    description:
-      'From the delicate leaves to the carefully shaped stem, every element is made to complete the flower.',
-    highlight: 'leaves-stem',
-  },
-  {
-    number: '06 / 06',
-    label: 'Complete Creation',
-    heading: 'Made to bloom forever.',
-    description:
-      'Not just a flower. A little keepsake made to hold memories.',
-    highlight: 'reassembled',
+    id: 'arrange',
+    title: 'Arrange your bouquet',
+    description: 'Build your keepsake your way inside NEK Studio.',
   },
 ];
 
-export interface AnatomyCallout {
-  id: 'petals' | 'centre' | 'calyx' | 'leaves' | 'stem';
-  title: string;
-  detail: string;
-  stages: number[]; // Stage indices where this component is highlighted
-}
-
-export const ANATOMY_CALLOUTS: AnatomyCallout[] = [
+export const BOUQUET_STORY_STAGES: BouquetStoryStage[] = [
   {
-    id: 'petals',
-    title: 'Petals',
-    detail: 'Individually shaped with soft golden yarn.',
-    stages: [1],
+    id: 'complete-start',
+    number: '01 / 08',
+    stepLabel: 'Bouquet',
+    leftTitle: "You're the creator.",
+    leftDescription:
+      'NEK Studio lets you design personalised crochet bouquets tailored to the moments that matter most.',
+    rightLabel: 'The Complete Bouquet',
+    rightTitle: 'A custom gift, made by you.',
+    rightDescription:
+      'Flowers, colours, wrapping and finishing details can all be personalised to create something truly yours.',
+    showFeatures: true,
   },
   {
-    id: 'centre',
-    title: 'Centre',
-    detail: 'Textured French-knot & puff stitches.',
-    stages: [2],
+    id: 'sunflowers',
+    number: '02 / 08',
+    stepLabel: 'Sunflowers',
+    leftTitle: 'Choose your favourite blooms.',
+    leftDescription:
+      'Select the flower types you love most to begin building a meaningful, personal bouquet.',
+    rightLabel: 'The Sunflowers',
+    rightTitle: 'Bright, cheerful and everlasting.',
+    rightDescription:
+      'Two handcrafted golden-orange crochet sunflowers bring warmth, texture, and joyful presence.',
   },
   {
-    id: 'calyx',
-    title: 'Calyx',
-    detail: 'A sturdy crocheted base holding the bloom.',
-    stages: [3],
+    id: 'rose',
+    number: '03 / 08',
+    stepLabel: 'Rose',
+    leftTitle: 'Add a statement flower.',
+    leftDescription:
+      'Choose a standout focal bloom to anchor the bouquet and reflect the emotion of your gift.',
+    rightLabel: 'The Rose',
+    rightTitle: 'A timeless symbol of love and care.',
+    rightDescription:
+      'Layered deep-red crochet petals coiled around a spiral centre form an unforgettable focal piece.',
+  },
+  {
+    id: 'daisies',
+    number: '04 / 08',
+    stepLabel: 'Daisies',
+    leftTitle: 'Mix and match.',
+    leftDescription:
+      'Combine different blooms and delicate accents to craft a balanced, one-of-a-kind arrangement.',
+    rightLabel: 'The Daisies',
+    rightTitle: 'Small, sweet and full of charm.',
+    rightDescription:
+      'Playful white crochet daisies with bright yellow centres soften and lift the entire bouquet.',
   },
   {
     id: 'leaves',
-    title: 'Leaves',
-    detail: 'Organic curved leaves with central veins.',
-    stages: [4],
+    number: '05 / 08',
+    stepLabel: 'Leaves',
+    leftTitle: 'Shape your bouquet.',
+    leftDescription:
+      'Arrange greenery and stems carefully to give your composition natural depth and structure.',
+    rightLabel: 'The Leaves & Stems',
+    rightTitle: 'The perfect base that brings it all together.',
+    rightDescription:
+      'Dark botanical-green crochet leaves and curved stems frame every bloom effortlessly.',
   },
   {
-    id: 'stem',
-    title: 'Stem',
-    detail: 'A seamless wrapped finish to complete the flower.',
-    stages: [4],
+    id: 'wrapper',
+    number: '06 / 08',
+    stepLabel: 'Wrapper',
+    leftTitle: 'Choose your wrapping.',
+    leftDescription:
+      'Select a presentation style that complements your colours and matches the occasion.',
+    rightLabel: 'The Wrapper',
+    rightTitle: 'A premium wrap that adds elegance.',
+    rightDescription:
+      'Folded matte-black paper edged in gold with sheer silver organza mesh elevates every detail.',
+  },
+  {
+    id: 'ribbon',
+    number: '07 / 08',
+    stepLabel: 'Ribbon',
+    leftTitle: 'Add the finishing touch.',
+    leftDescription:
+      'Personalise the final presentation details for a gift ready to be treasured.',
+    rightLabel: 'The Ribbon',
+    rightTitle: 'The final touch of beauty.',
+    rightDescription:
+      'A gathered silver-white organza bow ties the bouquet together with softness and grace.',
+  },
+  {
+    id: 'complete-end',
+    number: '08 / 08',
+    stepLabel: 'Complete',
+    leftTitle: 'Your creativity, beautifully made.',
+    leftDescription:
+      'Every bloom, shade, fold, and ribbon comes together into one personalised keepsake handcrafted just for you.',
+    rightLabel: 'Your Final Bouquet',
+    rightTitle: 'Every detail comes together to create something special.',
+    rightDescription:
+      'Ready to gift, display, and hold onto long after ordinary flowers fade.',
+    showCTA: true,
   },
 ];

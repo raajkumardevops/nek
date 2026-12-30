@@ -12,7 +12,7 @@ const exploreLinks = [
 
 const discoverLinks = [
   { to: '/contact', label: 'FAQs' },
-  { to: '/custom-creations', label: 'Enquiries' },
+  { to: '/studio', label: 'Enquiries' },
   { to: '/our-story', label: 'Policies' },
 ];
 
@@ -130,13 +130,13 @@ export function Footer() {
               <BrandMark variant="light" subtitleAlwaysVisible />
             </Link>
 
-            <h2 className="mt-8 font-heading text-[2.4rem] font-normal leading-[1.08] tracking-[-0.01em] text-ivory-cream sm:text-[2.85rem] lg:text-[3.15rem]">
+            <h2 className="mt-8 font-heading text-[2.4rem] font-medium leading-[1.08] tracking-[-0.01em] text-ivory-cream sm:text-[2.85rem] lg:text-[3.15rem]">
               A little beauty,
               <br />
-              <span className="italic text-blush">made to last forever.</span>
+              <span className="font-medium italic text-blush">made to last forever.</span>
             </h2>
 
-            <p className="mt-5 max-w-[38ch] text-sm leading-[1.7] text-ivory-cream/70 sm:text-[0.9375rem]">
+            <p className="mt-5 max-w-[38ch] text-sm font-medium leading-[1.7] text-ivory-cream/80 sm:text-[0.9375rem]">
               Thoughtfully handcrafted crochet flowers and keepsakes for
               life&apos;s meaningful moments.
             </p>
@@ -151,12 +151,12 @@ export function Footer() {
                 <h3 className="font-body text-[11px] font-semibold uppercase tracking-[0.2em] text-brass">
                   Explore
                 </h3>
-                <ul className="mt-4 space-y-3 text-sm">
+                <ul className="mt-4 space-y-3 text-sm font-medium">
                   {exploreLinks.map((link) => (
                     <li key={link.label}>
                       <Link
                         to={link.to}
-                        className="text-ivory-cream/80 transition-colors hover:text-ivory-cream"
+                        className="text-ivory-cream/85 transition-colors hover:text-ivory-cream"
                       >
                         {link.label}
                       </Link>
@@ -170,14 +170,14 @@ export function Footer() {
                 <h3 className="font-body text-[11px] font-semibold uppercase tracking-[0.2em] text-brass">
                   Connect
                 </h3>
-                <ul className="mt-4 space-y-3 text-sm">
+                <ul className="mt-4 space-y-3 text-sm font-medium">
                   {instagramUrl && (
                     <li>
                       <a
                         href={instagramUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2.5 text-ivory-cream/80 transition-colors hover:text-ivory-cream"
+                        className="inline-flex items-center gap-2.5 text-ivory-cream/85 transition-colors hover:text-ivory-cream"
                       >
                         <InstagramIcon />
                         <span>Instagram</span>
@@ -190,7 +190,7 @@ export function Footer() {
                         href={whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2.5 text-ivory-cream/80 transition-colors hover:text-ivory-cream"
+                        className="inline-flex items-center gap-2.5 text-ivory-cream/85 transition-colors hover:text-ivory-cream"
                       >
                         <WhatsAppIcon />
                         <span>WhatsApp</span>
@@ -200,7 +200,7 @@ export function Footer() {
                   <li>
                     <Link
                       to="/contact"
-                      className="inline-flex items-center gap-2.5 text-ivory-cream/80 transition-colors hover:text-ivory-cream"
+                      className="inline-flex items-center gap-2.5 text-ivory-cream/85 transition-colors hover:text-ivory-cream"
                     >
                       <MailIcon />
                       <span>Contact</span>
@@ -214,12 +214,12 @@ export function Footer() {
                 <h3 className="font-body text-[11px] font-semibold uppercase tracking-[0.2em] text-brass">
                   Discover
                 </h3>
-                <ul className="mt-4 space-y-3 text-sm">
+                <ul className="mt-4 space-y-3 text-sm font-medium">
                   {discoverLinks.map((link) => (
                     <li key={link.label}>
                       <Link
                         to={link.to}
-                        className="text-ivory-cream/80 transition-colors hover:text-ivory-cream"
+                        className="text-ivory-cream/85 transition-colors hover:text-ivory-cream"
                       >
                         {link.label}
                       </Link>
@@ -241,7 +241,7 @@ export function Footer() {
                   <p className="font-heading text-2xl font-medium leading-tight text-ivory-cream">
                     Have something special in mind?
                   </p>
-                  <p className="mt-1 text-sm text-ivory-cream/70">
+                  <p className="mt-1 text-sm font-medium text-ivory-cream/75">
                     Let&apos;s create something personal.
                   </p>
                 </div>
@@ -249,7 +249,7 @@ export function Footer() {
 
               <Link
                 to="/contact"
-                className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-ivory-cream px-6 text-sm font-medium text-botanical transition-all duration-200 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-ivory-cream px-6 text-sm font-semibold text-botanical transition-all duration-200 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
               >
                 <span>Enquire</span>
                 <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0" />
@@ -260,7 +260,7 @@ export function Footer() {
 
         {/* Bottom Copyright Bar with Delicate Heart Divider */}
         <div className="mt-12 border-t border-brass/35 pt-7 lg:mt-14">
-          <div className="flex flex-col items-center gap-4 text-xs text-ivory-cream/70 sm:flex-row sm:justify-between">
+          <div className="flex flex-col items-center gap-4 text-xs font-medium text-ivory-cream/75 sm:flex-row sm:justify-between">
             <p>&copy; {currentYear} NEK. All rights reserved.</p>
 
             {/* Subtle Decorative Heart Line Motif */}

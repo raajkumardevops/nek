@@ -14,10 +14,10 @@ export interface BestSellerItem {
   image: string;
 }
 
-export interface WhyChooseItem {
+export interface FaqItem {
   id: string;
-  title: string;
-  description: string;
+  question: string;
+  answer: string;
 }
 
 export interface GalleryItem {
@@ -31,9 +31,6 @@ export const HERO_IMAGE =
 
 export const BRAND_STORY_IMAGE =
   '/images/products/Crocheted%20Pink%20and%20Cream%20Keepsake%20Bouquet.png';
-
-export const CUSTOM_CREATIONS_IMAGE =
-  '/images/products/Crocheted%20Lavender%20Rose%20Bouquet.png';
 
 export const FEATURED_COLLECTIONS: FeaturedCollectionItem[] = [
   {
@@ -66,7 +63,7 @@ export const FEATURED_COLLECTIONS: FeaturedCollectionItem[] = [
       'Personalised floral gifts tailored to your colours, occasion, and story.',
     image:
       '/images/products/Crocheted%20Never-Ending%20Keepsake%20Bouquet.png',
-    to: '/custom-creations',
+    to: '/studio',
   },
 ];
 
@@ -126,30 +123,36 @@ export const BEST_SELLERS: BestSellerItem[] = [
   },
 ];
 
-export const WHY_CHOOSE_NEK: WhyChooseItem[] = [
+export const HOME_FAQS: FaqItem[] = [
   {
-    id: 'thoughtfully-handmade',
-    title: 'Thoughtfully Handmade',
-    description:
-      'Each piece is carefully crafted by hand with attention to detail.',
+    id: 'handmade',
+    question: 'Are all NEK products handmade?',
+    answer:
+      'Yes. Every piece is thoughtfully handmade with care and attention to detail. Small variations are part of what makes each creation unique.',
   },
   {
-    id: 'personal-touch',
-    title: 'Personal Touch',
-    description:
-      'Customisable colours, arrangements, and details tailored to your gift.',
+    id: 'customise',
+    question: 'Can I customise my bouquet or gift?',
+    answer:
+      'Absolutely! You can enquire about custom colours, flower arrangements and personal touches. You can also create your own bouquet using the NEK Studio.',
   },
   {
-    id: 'meaningful-gifting',
-    title: 'Meaningful Gifting',
-    description:
-      'Designed to carry warmth and sentiment beyond the moment it is given.',
+    id: 'place-order',
+    question: 'How do I place an order?',
+    answer:
+      'Explore our collections, choose a product and submit an enquiry. For custom creations, submit your design through NEK Studio. Our team will contact you through WhatsApp to discuss your order.',
   },
   {
-    id: 'special-moments',
-    title: 'Made for Special Moments',
-    description:
-      'Created for birthdays, anniversaries, friendships, and celebrations.',
+    id: 'timeline',
+    question: 'How long does it take to make my order?',
+    answer:
+      "Our products are handmade to order, so preparation time depends on the design and complexity. We'll confirm the estimated timeline with you before proceeding.",
+  },
+  {
+    id: 'long-lasting',
+    question: 'Are crochet flowers suitable as long-lasting gifts?',
+    answer:
+      "Yes! Unlike fresh flowers, crochet flowers don't wilt. With gentle care, they can remain a meaningful keepsake for years.",
   },
 ];
 

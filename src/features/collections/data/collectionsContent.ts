@@ -40,6 +40,6 @@ export const COLLECTION_CATEGORIES: CollectionCategory[] = [
       'Personalised floral gifts tailored to your colours, occasion, and story.',
     image:
       '/images/products/Crocheted%20Never-Ending%20Keepsake%20Bouquet.png',
-    to: '/custom-creations',
+    to: '/studio',
   },
 ];

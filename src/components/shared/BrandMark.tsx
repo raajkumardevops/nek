@@ -44,7 +44,7 @@ export function BrandMark({
   const dividerHeight = isLarge ? 'h-7' : 'h-6';
   const titleSize = isLarge
     ? 'text-[1.45rem] lg:text-[1.6rem] font-semibold tracking-[0.06em]'
-    : 'text-[1.35rem] font-medium tracking-[0.06em]';
+    : 'text-[1.35rem] font-semibold tracking-[0.06em]';
   const subtitleSize = isLarge ? 'text-[10.5px]' : 'text-[10px]';
 
   return (

@@ -38,6 +38,17 @@
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-accent: 'Playfair Display', Georgia, serif;
 
+  /* Typography Weight Hierarchy */
+  --weight-heading-hero: 600;
+  --weight-heading-section: 500;
+  --weight-product-title: 500;
+  --weight-body: 400;
+  --weight-ui: 500;
+  --weight-button: 600;
+  --weight-price: 600;
+  --weight-label: 500;
+  --weight-caption: 500;
+
   /* Fluid Typography Scale */
   --text-hero: clamp(2.5rem, 4.5vw + 1rem, 5rem);
   --text-h1: clamp(2.25rem, 3vw + 1rem, 4rem);

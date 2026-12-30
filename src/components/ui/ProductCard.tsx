@@ -51,7 +51,7 @@ export function ProductCard({
       <div className="flex flex-1 flex-col justify-between p-4 sm:p-6">
         <div>
           {availability && (
-            <span className="mb-2 inline-block rounded-full bg-dusty-rose/60 px-2.5 py-0.5 text-[11px] font-medium text-charcoal">
+            <span className="mb-2 inline-block rounded-full bg-dusty-rose/60 px-2.5 py-0.5 text-[11px] font-semibold text-charcoal">
               {availability}
             </span>
           )}

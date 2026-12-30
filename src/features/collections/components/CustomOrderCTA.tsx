@@ -15,7 +15,7 @@ export function CustomOrderCTA() {
             {collections.customCtaDescription}
           </p>
           <div className="mt-8">
-            <ButtonLink to="/custom-creations" variant="primary">
+            <ButtonLink to="/studio" variant="primary">
               Explore Custom Creations
             </ButtonLink>
           </div>

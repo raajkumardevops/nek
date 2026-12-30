@@ -199,7 +199,7 @@ export function ProductPage() {
               bespoke keepsake for your occasion.
             </p>
             <div className="mt-6">
-              <ButtonLink to="/custom-creations" variant="primary">
+              <ButtonLink to="/studio" variant="primary">
                 Explore Custom Creations
               </ButtonLink>
             </div>

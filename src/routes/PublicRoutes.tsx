@@ -5,7 +5,6 @@ import { HomePage } from '@/pages/home/HomePage';
 import { CollectionsPage } from '@/pages/collections/CollectionsPage';
 import { CollectionDetailPage } from '@/pages/collections/CollectionDetailPage';
 import { ProductPage } from '@/pages/product/ProductPage';
-import { CustomCreationsPage } from '@/pages/custom-creations/CustomCreationsPage';
 import { OurStoryPage } from '@/pages/our-story/OurStoryPage';
 import { ContactPage } from '@/pages/contact/ContactPage';
 import { EnquiryConfirmationPage } from '@/pages/enquiry-confirmation/EnquiryConfirmationPage';
@@ -28,7 +27,6 @@ export function PublicRoutes() {
         <Route path="collections" element={<CollectionsPage />} />
         <Route path="collections/:slug" element={<CollectionDetailPage />} />
         <Route path="product/:slug" element={<ProductPage />} />
-        <Route path="custom-creations" element={<CustomCreationsPage />} />
         <Route
           path="studio"
           element={
